@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 /** Port of the test server, apart from the dev server's 3000. */
 const PORT = 3100;
 
-/** End-to-end tests: real browsers against a Vite server with a mocked API. */
+/** End-to-end tests: real browsers against a Vite server with a mocked backend. */
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
@@ -26,10 +26,14 @@ export default defineConfig({
     { name: "mobile-safari", use: { ...devices["iPhone 15"] } },
   ],
   webServer: {
-    // Test mode turns the News API proxy off, so the real key cannot be used.
-    // Never reuse a running server, which might have the proxy on.
+    // Only the frontend: the tests answer the backend's requests themselves.
+    // Never reuse a running server, which might be of other code or settings.
     command: `npx vite --mode test --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
+    // The mocked backend gets the frontend's own origin, overriding .env files.
+    // Playwright's WebKit does not time out intercepted cross-origin requests.
+    // CORS is covered by the tests of express-api
+    env: { VITE_API_URL: `http://localhost:${PORT}` },
     reuseExistingServer: false,
   },
 });

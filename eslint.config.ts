@@ -15,6 +15,8 @@ export default defineConfig([
     "playwright-report",
     "blob-report",
     "src/API_Key.js",
+    // The backend has its own ESLint config
+    "express-api",
   ]),
   {
     // Rules for all TypeScript; code runs in the browser by default

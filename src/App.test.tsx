@@ -1,12 +1,13 @@
 /**
  * Integration tests: the whole app in jsdom, with only axios mocked. Covers the
- * path from a request through validation and state to what is shown.
+ * path from a request through state to what is shown.
  */
 
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import axios from "axios";
 import { beforeEach, expect, test, vi, type Mock } from "vitest";
+import { API_URL } from "./api";
 import App from "./App";
 import { makeArticle, makeSources } from "./testFixtures";
 
@@ -14,7 +15,7 @@ import { makeArticle, makeSources } from "./testFixtures";
 vi.mock("axios");
 const get = axios.get as Mock;
 
-/** Answers like News API: 13 sources (two pages) or one article. */
+/** Answers like the backend: 13 sources (two pages) or one article. */
 const mockApi = () =>
   get.mockImplementation(async (url: string) => ({
     data: url.endsWith("/sources")
@@ -24,7 +25,7 @@ const mockApi = () =>
 
 /** Calls made to the sources endpoint. */
 const sourceRequests = () =>
-  get.mock.calls.filter(([url]) => url === "/api/news/sources");
+  get.mock.calls.filter(([url]) => url === `${API_URL}/api/sources`);
 
 /** Clicks a link. */
 const click = (name: string) => userEvent.click(screen.getByRole("link", { name }));
@@ -70,7 +71,7 @@ test("opens headlines and returns to the same page of sources", async () => {
   await click("Top headlines");
   expect(await screen.findByText("A headline")).toBeInTheDocument();
   expect(window.location.search).toBe("?source=source-13");
-  expect(axios.get).toHaveBeenCalledWith("/api/news/top-headlines", {
+  expect(axios.get).toHaveBeenCalledWith(`${API_URL}/api/top-headlines`, {
     params: { sources: "source-13" },
     timeout: 10_000,
   });
@@ -86,7 +87,7 @@ test("loads headlines when their URL is opened directly", async () => {
   render(<App />);
 
   expect(await screen.findByText("A headline")).toBeInTheDocument();
-  expect(axios.get).toHaveBeenCalledWith("/api/news/top-headlines", {
+  expect(axios.get).toHaveBeenCalledWith(`${API_URL}/api/top-headlines`, {
     params: { sources: "source-3" },
     timeout: 10_000,
   });

@@ -8,7 +8,19 @@
       "Edit(./.env)",
       "Edit(./.env.local)",
       "Edit(./.env.*.local)",
-      "Edit(./src/API_Key.js)"
+      "Edit(./src/API_Key.js)",
+      "Read(./express-api/.env)",
+      "Read(./express-api/.env.keys)",
+      "Read(./express-api/.env.local)",
+      "Read(./express-api/.env.*.local)",
+      "Edit(./express-api/.env)",
+      "Edit(./express-api/.env.keys)",
+      "Edit(./express-api/.env.local)",
+      "Edit(./express-api/.env.*.local)",
+      "Bash(dotenvx get:*)",
+      "Bash(dotenvx decrypt:*)",
+      "Bash(npx dotenvx get:*)",
+      "Bash(npx dotenvx decrypt:*)"
     ]
   }
 }

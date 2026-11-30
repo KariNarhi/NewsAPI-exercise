@@ -1,0 +1,11 @@
+# dependencies and build output
+/node_modules
+/dist
+
+# secrets: .env.keys holds the private key that decrypts .env
+# (the encrypted .env itself is meant to be committed)
+.env.keys
+.env*.local
+
+.DS_Store
+npm-debug.log*

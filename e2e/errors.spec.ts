@@ -1,6 +1,6 @@
 /** Failed requests and unusable data, as the user sees them. */
 
-import { cards, expect, makeArticles, makeSources, test } from "./fixtures";
+import { cards, expect, test } from "./fixtures";
 
 /** Each kind of failure with the message it should produce. */
 const failures: {
@@ -57,7 +57,7 @@ for (const { name, failure, text } of failures) {
   });
 }
 
-// Responses with status 200 that are not News API data
+// Responses with status 200 that are not data of the backend
 for (const { name, contentType, body } of [
   { name: "an HTML page", contentType: "text/html", body: "<!DOCTYPE html>" },
   { name: "the wrong shape", contentType: "application/json", body: "{}" },
@@ -75,25 +75,6 @@ for (const { name, contentType, body } of [
     ).toBeVisible();
   });
 }
-
-test("skips invalid sources and shows the rest", async ({ page, api }) => {
-  const [first, second, third] = makeSources(3);
-  api.sources = [first, { ...second, url: "javascript:alert(1)" }, third];
-
-  await page.goto("/");
-
-  await expect(cards(page)).toHaveCount(2);
-  await expect(page.getByRole("alert")).toBeHidden();
-});
-
-test("skips invalid articles and shows the rest", async ({ page, api }) => {
-  const [article] = makeArticles("source-1");
-  api.articles = () => [article, { ...article, title: "", url: "bad" }];
-
-  await page.goto("/headlines?source=source-1");
-
-  await expect(cards(page)).toHaveCount(1);
-});
 
 // Waits for the real timeout, so this test is slow by design
 test("gives up on a request after ten seconds", async ({ page, api }) => {

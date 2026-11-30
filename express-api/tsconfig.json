@@ -1,0 +1,18 @@
+// Type check of everything, tests and configs included; emits nothing
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["es2023"],
+    // Node's own module rules: relative imports end in .js
+    "module": "nodenext",
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true
+  },
+  "include": ["src", "eslint.config.ts", "vitest.config.ts"]
+}

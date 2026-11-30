@@ -16,7 +16,8 @@ const statusMessage = (status: number) => {
 /**
  * Turns anything thrown by a request into a message for the user.
  *
- * Checked from most to least specific: News API's own message, the HTTP status,
+ * Checked from most to least specific: the message in the response (the backend
+ * passes on News API's own), the HTTP status,
  * a timeout, a lost connection, and finally the error's own message.
  *
  * @param error - Value caught from `fetchSources` or `fetchArticles`.
@@ -25,7 +26,7 @@ const getErrorMessage = (error: unknown): string => {
   // Checked by shape: axios errors carry `code` and sometimes `response`
   const { message, code, response } = (error ?? {}) as RequestError;
 
-  // News API explains failures itself, e.g. an invalid key or rate limit
+  // The backend explains failures, e.g. an invalid key or rate limit
   const apiMessage = response?.data?.message;
   if (typeof apiMessage === "string" && apiMessage) return apiMessage;
   if (response?.status) return statusMessage(response.status);

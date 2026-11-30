@@ -5,6 +5,7 @@ import userEvent from "@testing-library/user-event";
 import axios from "axios";
 import { Link, MemoryRouter } from "react-router";
 import { expect, test, vi, type Mock } from "vitest";
+import { API_URL } from "../api";
 import { makeArticle } from "../testFixtures";
 import Headlines from "./Headlines";
 
@@ -69,7 +70,7 @@ test("requests and shows the headlines of the source in the URL", async () => {
   renderHeadlines();
 
   expect(await screen.findByText("A headline")).toBeInTheDocument();
-  expect(axios.get).toHaveBeenCalledExactlyOnceWith("/api/news/top-headlines", {
+  expect(axios.get).toHaveBeenCalledExactlyOnceWith(`${API_URL}/api/top-headlines`, {
     params: { sources: "first" },
     timeout: 10_000,
   });
@@ -128,7 +129,7 @@ test("requests again when the source changes", async () => {
 
   expect(await screen.findByText("Second news")).toBeInTheDocument();
   expect(screen.queryByText("First news")).not.toBeInTheDocument();
-  expect(axios.get).toHaveBeenLastCalledWith("/api/news/top-headlines", {
+  expect(axios.get).toHaveBeenLastCalledWith(`${API_URL}/api/top-headlines`, {
     params: { sources: "second" },
     timeout: 10_000,
   });

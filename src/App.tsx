@@ -14,8 +14,8 @@ import { BrowserRouter as Router, Routes, Route, Link } from "react-router";
  * Root component: owns the router and all state about the list of sources.
  *
  * Data flow:
- * 1. `fetchSources` requests `/api/news/sources`; the Vite proxy adds the API
- *    key and forwards the request to News API; the response is validated.
+ * 1. `fetchSources` requests `/api/sources` from the backend (express-api/),
+ *    which calls News API with the key and validates the response.
  * 2. The full list is kept in `sources`.
  * 3. `query` filters it, and `currentPage` slices the matches into one page.
  * 4. `Sources` renders that page and `Pagination` controls `currentPage`.

@@ -1,6 +1,6 @@
 /**
  * Shared setup of the Playwright tests. Import `test` from here, not from
- * Playwright, so that the News API is always mocked.
+ * Playwright, so that the backend is always mocked.
  */
 
 import { test as base, expect, type Page } from "@playwright/test";
@@ -26,7 +26,7 @@ export const makeArticles = (sourceId: string | null): Article[] => [
   },
 ];
 
-/** Controls and records of the mocked News API. */
+/** Controls and records of the mocked backend. */
 interface Api {
   sources: Source[];
   articles: (source: string | null) => Article[];
@@ -61,8 +61,12 @@ export const test = base.extend<{ api: Api }>({
         fontRequests: [],
       };
 
-      // Routes are on the context, so they also apply to new tabs
-      await context.route("**/api/news/**", async (route) => {
+      // Routes are on the context, so they also apply to new tabs.
+      // Matched by path, so that the backend's address does not matter
+      const isApi = (url: URL) =>
+        /^\/api\/(sources|top-headlines)$/.test(url.pathname);
+
+      await context.route(isApi, async (route) => {
         const url = new URL(route.request().url());
         const endpoint = url.pathname.split("/").pop()!;
         const source = url.searchParams.get("sources");

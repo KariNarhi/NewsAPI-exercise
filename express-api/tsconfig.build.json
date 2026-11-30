@@ -1,0 +1,11 @@
+// `npm run build`: compiles the server into dist/, without the tests
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/testFixtures.ts"]
+}
