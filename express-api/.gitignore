@@ -2,8 +2,9 @@
 /node_modules
 /dist
 
-# secrets: .env.keys holds the private key that decrypts .env
-# (the encrypted .env itself is meant to be committed)
+# secrets: .env holds the encrypted API key and .env.keys the private key that
+# decrypts it. Both stay local
+.env
 .env.keys
 .env*.local
 

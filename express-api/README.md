@@ -14,8 +14,8 @@ npm run dev        # http://localhost:3001
 
 [Dotenvx](https://dotenvx.com/) writes the key **encrypted** to `.env`, and the private key that decrypts it to `.env.keys`.
 
-- `.env` can be committed.
-- `.env.keys` must never be committed or shared. It is gitignored.
+- Both files stay on your computer: they are gitignored. A fresh clone needs its own `set` command.
+- Never share `.env.keys`.
 - The `set` command ends up in your shell history; remove it from there if that matters.
 
 A shell variable overrides the value in `.env`, e.g. `NEWS_API_KEY=dummy npm run dev` (News API then answers 401). Restart the server after changing a setting.
@@ -53,8 +53,8 @@ A failure has the body `{ "status": "error", "message": "..." }`. An error statu
 
 ## Deployment
 
-1. `npm ci`, `npm run build`, then `npm start` with `dist/`, `node_modules/`, `package.json` and the encrypted `.env`.
-2. Set `DOTENV_PRIVATE_KEY` (its value is in `.env.keys`) in the host's secrets, instead of copying `.env.keys` there. Alternatively set `NEWS_API_KEY` directly.
+1. `npm ci`, `npm run build`, then `npm start` with `dist/`, `node_modules/` and `package.json`.
+2. `.env` is not in the repository, so set `NEWS_API_KEY` in the host's secrets. Alternatively copy the encrypted `.env` to the host and set `DOTENV_PRIVATE_KEY` (its value is in `.env.keys`) in its secrets.
 3. Set `HOST=0.0.0.0` if the host needs it, and `CORS_ORIGINS` to the address of the frontend.
 4. Build the frontend with `VITE_API_URL` set to the address of this server.
 

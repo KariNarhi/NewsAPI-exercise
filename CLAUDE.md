@@ -50,7 +50,7 @@ Vitest and Playwright do not type-check, so run `npm run typecheck` too. Root co
 ### Data flow
 
 - The browser never holds the API key. `src/api.ts` (10 s timeout) requests `${VITE_API_URL}/api/...` (default `http://localhost:3001`) from the backend, which calls `https://newsapi.org/v2/...` with `X-Api-Key`. `VITE_API_URL` is public; never give the key a `VITE_` prefix. There is no Vite proxy.
-- Backend: `config.ts` reads `process.env` (filled by `dotenvx run` from the encrypted `.env`), `app.ts` has the routes, CORS and the error responses, `newsApi.ts` calls News API (9 s timeout, below the frontend's).
+- Backend: `config.ts` reads `process.env` (filled by `dotenvx run` from the encrypted `.env`, which is local and gitignored: keep it out of git), `app.ts` has the routes, CORS and the error responses, `newsApi.ts` calls News API (9 s timeout, below the frontend's).
 - Only the backend validates data, in `newsApi.ts` against the Zod (`zod/mini`) schemas in `schemas.ts`: invalid and duplicate items are dropped, and a wrong shape or an all-invalid list is an error. `src/api.ts` only checks that the response has the list. The interfaces in `src/types.ts` must be kept in step with the schemas.
 - Every backend error is `{ status: "error", message }` with an error status; News API's status and message are passed on. The server listens on `localhost` unless `HOST` is set, and `CORS_ORIGINS` lists the allowed frontends.
 - Failures show in `ErrorAlert` with a "Try again" button. `src/getErrorMessage.ts` turns errors into messages, preferring the one in the response. It checks errors by shape rather than with `axios.isAxiosError`, because tests mock all of axios.

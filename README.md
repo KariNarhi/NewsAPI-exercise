@@ -35,7 +35,7 @@ Built with [React](https://react.dev/), [TypeScript](https://www.typescriptlang.
 Requires Node `^22.22.2`, `^24.15.0` or `>=26`, and a free or paid [News API](https://newsapi.org/) key.
 
 1. Install both apps: `npm install` and `npm --prefix express-api install`
-2. Save your key, encrypted: `cd express-api && npx dotenvx set NEWS_API_KEY "<your key>" && cd ..`. Never commit the `express-api/.env.keys` file that this creates. See the [backend's README](express-api/README.md).
+2. Save your key, encrypted: `cd express-api && npx dotenvx set NEWS_API_KEY "<your key>" && cd ..`. This creates `express-api/.env` and `express-api/.env.keys`, which stay local: both are gitignored. See the [backend's README](express-api/README.md).
 3. `npm run start:all` and open [http://localhost:3000](http://localhost:3000).
 
 `start:all` runs both servers in one terminal. To run them apart, use `npm run api:dev` and `npm start`.
